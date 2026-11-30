@@ -1,0 +1,88 @@
+# The weekly link check every Elroy Project site shares.
+#
+# Each site's repository keeps only a short file that calls this one on its
+# own schedule (see the README), plus a .lycheeignore for any sites it
+# skips. This file holds the steps, written once:
+#   1. Check every outside link in the site's .js and .html files.
+#   2. If a link is broken, open an issue in that site's repository that
+#      lists each broken link and the file it's in. GitHub emails you.
+#      When every link works, nothing happens.
+#   3. If the site names a folder of sources, make sure every source with
+#      an `archive:` link has a saved copy on the Wayback Machine.
+#
+# It also runs on this repository once a week.
+
+name: Check links
+
+on:
+  workflow_call:
+    inputs:
+      site:
+        description: "The site's address, for the issue title (climatetrailway.com)"
+        required: true
+        type: string
+      sources:
+        description: "A folder whose archive: links should have Wayback copies (trail/data). Leave out for none."
+        required: false
+        type: string
+        default: ""
+  schedule:
+    - cron: "37 13 * * 1"   # Mondays at 8:37 a.m. Central (7:37 in winter)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Skipped everywhere: font files and saved copies are checked other
+      # ways. A site's own .lycheeignore adds its own skips.
+      - name: Check every link
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --timeout 30
+            --max-concurrency 8
+            --accept 200..=299,429
+            --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+            --exclude "^https://fonts\.googleapis\.com"
+            --exclude "^https://fonts\.gstatic\.com"
+            --exclude "^https://web\.archive\.org/"
+            --root-dir "${{ github.workspace }}"
+            "**/*.js"
+            "**/*.html"
+          output: ./lychee/out.md
+          fail: false
+
+      - name: Open an issue if a link is broken
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links on ${{ inputs.site || 'core.elroyproject.com' }}
+          content-filepath: ./lychee/out.md
+          labels: broken-links
+
+      - name: Save a Wayback Machine copy of any source that lacks one
+        if: inputs.sources != ''
+        continue-on-error: true
+        env:
+          SOURCES: ${{ inputs.sources }}
+        run: |
+          grep -rhoE 'archive: "https://web\.archive\.org/web/[0-9]+/[^"]+"' "$SOURCES" \
+            | sed -E 's#.*web/[0-9]+/##; s#"$##' | sort -u > sources.txt
+          while read -r url; do
+            if curl -s --max-time 30 "https://archive.org/wayback/available?url=$url" | grep -q '"available": *true'; then
+              echo "has a copy: $url"
+            else
+              curl -s -o /dev/null --max-time 120 -w "%{http_code} saved: $url\n" "https://web.archive.org/save/$url" || true
+              sleep 20
+            fi
+          done < sources.txt

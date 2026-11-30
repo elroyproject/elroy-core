@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- The brand page: the one true copy of the Climate Color system, shown
+     live from the files in this folder, with contrast checks and wheel
+     downloads. Every value comes from colors.js and atlas.css (brand.js). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Content Security Policy: this site and Google Fonts only. No inline
+     scripts, so no fingerprints to keep up to date. Inline styles are
+     allowed: the table shows each color by its live value, and the wheel
+     colors itself. The downloads fetch the wheel's fonts (connect-src)
+     and draw the finished file to make the PNG (img-src blob: and data:). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Brand | Elroy Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ADLaM+Display&family=Varela+Round&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="brand.css">
+</head>
+<body>
+<main>
+  <h1>Elroy Project: Brand</h1>
+  <p>This page shows the one true copy of the Climate Color system that every Elroy Project site uses. Every value here is read live from the files in
+    <code>v1/</code>, so if this page looks right, the source is right. Nothing on this page is typed in by hand.</p>
+  <p class="note">Colors bring people in; archetypes make people understand, and stay.</p>
+
+  <h2>The wheel</h2>
+  <p>The Climate Color Wheel, clockwise from the top. Each wedge shows its color with its archetype beneath. The brand wheel adds each color's three words in the outer ring.</p>
+  <div class="wheel-box">
+    <div id="wheel"></div>
+    <div class="wheel-controls">
+      <fieldset>
+        <legend>Show</legend>
+        <label><input type="radio" name="variant" value="brand" checked> Brand wheel (with words)</label>
+        <label><input type="radio" name="variant" value="simple"> Simple ring</label>
+      </fieldset>
+      <div class="btn-row">
+        <button type="button" class="pill-btn pill-all" id="dl-png">Download PNG</button>
+        <button type="button" class="btn-small" id="dl-svg">Download SVG</button>
+      </div>
+      <p class="note" id="dl-status" role="status">The download is whichever wheel is showing. The PNG is 2400 pixels square with a clear background. The SVG stays sharp at any size.</p>
+    </div>
+  </div>
+
+  <h2>The six colors</h2>
+  <p>In list order, starting at Red. Words in a brand color on white use its darker <strong>text shade</strong>, which must reach at least 4.5 to 1.
+    Pill words use the text shade mixed 88% with black, on an 8% tint of the color. The label is the black or white text to use on the full brand color.
+    The light tints are three hand-picked shades of each color, lightest first.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Color</th><th>Archetype</th><th>Provides</th><th>Words</th>
+          <th>Brand color</th><th>Text shade on white</th><th>Pill</th><th>Label on color</th><th>Light tints</th>
+        </tr>
+      </thead>
+      <tbody id="color-rows"></tbody>
+    </table>
+  </div>
+
+  <h2>Accessibility checks</h2>
+  <p>Every site reads its colors and words from <code>v1/</code>. These checks confirm the labels on each brand color and each color's text shade stay readable (at least 4.5 to 1), so a palette change can't quietly break it.</p>
+  <div class="checks" id="checks"><p class="note">Checking…</p></div>
+</main>
+
+<footer class="site-foot" id="siteFoot"></footer>
+<script type="module" src="brand.js"></script>
+</body>
+</html>
