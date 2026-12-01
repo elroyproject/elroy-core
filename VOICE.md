@@ -65,7 +65,7 @@ here.
 
 ## Promises every site keeps
 
-* Free and open to everyone, with no payment, login, or download.
+* Free and open to everyone, with no payment, login, or app to install.
 * No accounts and no tracking. Anything a reader types stays on their own
   device.
 
