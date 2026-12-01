@@ -18,7 +18,7 @@ Owned and run by **Elroy Project** (Elroy Project LLC).
 | `v1/atlas.css` | **What everything looks like:** the brand colors, text shades, and tints, plus the styles every site shares (header, footer, pills, buttons, color card, content cards) |
 | `v1/elroy.js` | **Who owns every site:** Elroy Project's name, legal name, address, and legal links; and **every site's name and address** (`PROJECTS`), so sites can link each other without retyping |
 | `v1/site-foot.js` | The footer every site shares, built from `elroy.js` |
-| `v1/wheel.js` | The Climate Color Wheel, drawn from `colors.js` |
+| `v1/wheel.js` | The Stewardship Wheel, drawn from `colors.js` |
 | `v1/color-card.js` | One card per color |
 | `v1/images/climate-color-globe.png` | The Earth at the center of the wheel |
 | `v1/index.html`, `brand.js`, `brand.css` | **The brand page:** every color live, with contrast checks and wheel downloads (PNG and SVG) |
@@ -136,5 +136,5 @@ Then visit `http://localhost:8000/v1/`.
 ## History
 
 Until November 2026 these files lived inside the Climate Trailway (as
-`core/`) and the Climate Color Wheel (the wheel, card, and globe). They
+`core/`) and the Stewardship Wheel (the wheel, card, and globe). They
 moved here so every Elroy Project site shares one copy.

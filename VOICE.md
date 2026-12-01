@@ -12,8 +12,8 @@ here.
   line ("The Climate Trailway is run by Elroy Project LLC.").
 * Never write "Elroy Project project". Use "from Elroy Project" or "run by
   Elroy Project".
-* Projects keep their own names: **the Climate Trailway**, **the Climate
-  Color Wheel**.
+* Projects keep their own names: **the Climate Trailway**, **the
+  Stewardship Wheel**, **Earthling Emoji**.
 * The owner's name, address, and legal links are written once, in
   `v1/elroy.js`, and every footer draws them from `v1/site-foot.js`. No site
   types them itself.
