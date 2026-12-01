@@ -1,8 +1,8 @@
 /* ==========================================================================
    ELROY PROJECT: one card per color
    ==========================================================================
-   The card a color shows wherever a color is introduced (the Climate
-   Color Wheel, for one). It shows the color with its archetype, what it
+   The card a color shows wherever a color is introduced (the Stewardship
+   Wheel, for one). It shows the color with its archetype, what it
    provides, and its three words, each with its plain meaning, plus a
    button to wherever the site sends that color. Everything comes from
    colors.js; the card's look is in atlas.css (.color-card).

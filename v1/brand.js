@@ -2,7 +2,7 @@
    THE BRAND PAGE (index.html): everything in this folder, live
    ==========================================================================
    Shows the one true copy of the color system, read live from colors.js
-   and atlas.css, with contrast checks, and the Climate Color Wheel with
+   and atlas.css, with contrast checks, and the Stewardship Wheel with
    buttons to download it. Nothing on the page is typed in by hand.
    ========================================================================== */
 
@@ -130,7 +130,7 @@ function save(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-const fileName = ext => `climate-color-wheel-${variant}.${ext}`;
+const fileName = ext => `stewardship-wheel-${variant}.${ext}`;
 
 document.getElementById("dl-svg").addEventListener("click", async () => {
   status.textContent = "Preparing SVG…";

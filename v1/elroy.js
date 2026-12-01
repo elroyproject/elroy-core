@@ -28,7 +28,7 @@ export const OWNER = {
 
 export const PROJECTS = {
   trailway: { name: "The Climate Trailway", url: "https://climatetrailway.com/trail/" },
-  wheel: { name: "The Climate Color Wheel", url: "https://climatecolorwheel.com/" },
+  wheel: { name: "The Stewardship Wheel", url: "https://stewardshipwheel.com/" },
   earthling: { name: "Earthling Emoji", url: "https://earthlingemoji.com/" }
 };
 

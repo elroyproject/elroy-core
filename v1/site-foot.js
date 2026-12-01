@@ -11,7 +11,7 @@
      import { renderSiteFoot } from "https://core.elroyproject.com/v1/site-foot.js";
      renderSiteFoot(el, "", { name: "The Climate Trailway" });
      renderSiteFoot(el, '<p class="feedback">...</p>',  // a page's own line
-       { name: "The Climate Color Wheel" });            // on top
+       { name: "The Stewardship Wheel" });            // on top
      renderSiteFoot(el, "", { name: "Elroy Project Cards",
        extra: "One more sentence for the note." });     // an added sentence
    ========================================================================== */

@@ -14,7 +14,7 @@
      elroy.js       Who owns every site (Elroy Project, its legal links),
                     and every site's name and address.
      site-foot.js   The footer every site shares.
-     wheel.js       The Climate Color Wheel, drawn from this file.
+     wheel.js       The Stewardship Wheel, drawn from this file.
      color-card.js  One card per color.
      index.html     The brand page: everything above, live, with contrast
                     checks and wheel downloads.
@@ -25,7 +25,7 @@
      - Lead with the color, then its archetype: "Blue · Communicator".
        In sentences, people use the archetype or the action form:
        "I am a Communicator", "I like Communicating".
-     - COLORS is in the order of the Climate Color Wheel, clockwise
+     - COLORS is in the order of the Stewardship Wheel, clockwise
        from the top: Yellow, Green, Blue, Indigo, Red, Orange. Lists,
        pills, cards and tables use COLOR_KEYS instead, which starts at Red.
      - `provides` is what the color brings to any group.

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   ELROY PROJECT: the Climate Color Wheel itself (one copy, with options)
+   ELROY PROJECT: the Stewardship Wheel itself (one copy, with options)
    ==========================================================================
-   Draws the six-color Climate Color Wheel from colors.js (order, names,
+   Draws the six-color Stewardship Wheel from colors.js (order, names,
    archetypes, words, label colors) and atlas.css (the colors, the 18
    outer-ring shades, and the word text color), all in this folder. It has no
    colors or names of its own. The look follows the brand wheel (brand
@@ -116,8 +116,8 @@ export function wheelSVG(options = {}) {
     variant = "simple", links = null, globe = true,
     inline = false, globeHref = GLOBE_SRC, interactive = !!links,
     label = variant === "brand"
-      ? "Climate Color Wheel: six colors around the Earth, each with its archetype and three words for how it helps."
-      : "Climate Color Wheel: six colors around the Earth, each with its archetype."
+      ? "Stewardship Wheel: six colors around the Earth, each with its archetype and three words for how it helps."
+      : "Stewardship Wheel: six colors around the Earth, each with its archetype."
   } = options;
   const brand = variant === "brand";
   const view = brand ? VIEW.brand : VIEW.simple;
