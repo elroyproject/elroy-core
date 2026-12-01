@@ -28,7 +28,8 @@ export const OWNER = {
 
 export const PROJECTS = {
   trailway: { name: "The Climate Trailway", url: "https://climatetrailway.com/trail/" },
-  wheel: { name: "The Climate Color Wheel", url: "https://climatecolorwheel.com/" }
+  wheel: { name: "The Climate Color Wheel", url: "https://climatecolorwheel.com/" },
+  earthling: { name: "Earthling Emoji", url: "https://earthlingemoji.com/" }
 };
 
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;")

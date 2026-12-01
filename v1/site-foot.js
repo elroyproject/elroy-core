@@ -19,7 +19,7 @@
 import { OWNER } from "./elroy.js";
 
 export const SITE_FOOT = {
-  note: "{name} is free and open to everyone, with no payment, login, or download. As far as we know, every outside resource linked here is free too. {owner} isn't affiliated with those organizations and gets nothing for sharing them.",
+  note: "{name} is free and open to everyone, with no payment, login, or app to install. As far as we know, every outside resource linked here is free too. {owner} isn't affiliated with those organizations and gets nothing for sharing them.",
   made: "{name} is run by {legal}."
 };
 
